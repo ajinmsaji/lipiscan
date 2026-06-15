@@ -1,0 +1,25 @@
+{
+  "name": "lipiscan",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "ocr",
+    "handwriting",
+    "malayalam",
+    "gemini",
+    "vertex-ai"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "LipiScan — Handwritten text extractor powered by Google Gemini",
+  "dependencies": {
+    "@google/genai": "^2.8.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "multer": "^2.1.1"
+  }
+}

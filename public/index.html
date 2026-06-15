@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LipiScan — Handwritten Text Extractor</title>
+  <meta name="description" content="Extract handwritten text from images using AI. Supports Malayalam, Hindi, Tamil, and 15+ languages. Powered by Google Gemini." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div>
+          <h1>LipiScan</h1>
+          <p class="tagline">Handwritten Text Extractor</p>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        <span>Powered by Gemini</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Left Panel: Upload -->
+      <section class="panel upload-panel" id="upload-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Upload Image
+          </h2>
+          <div class="language-selector">
+            <label for="language-select">Language</label>
+            <select id="language-select">
+              <option value="auto">🔍 Auto Detect</option>
+              <option value="ml">🇮🇳 Malayalam (മലയാളം)</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="hi">🇮🇳 Hindi (हिन्दी)</option>
+              <option value="ta">🇮🇳 Tamil (தமிழ்)</option>
+              <option value="te">🇮🇳 Telugu (తెలుగు)</option>
+              <option value="kn">🇮🇳 Kannada (ಕನ್ನಡ)</option>
+              <option value="bn">🇮🇳 Bengali (বাংলা)</option>
+              <option value="gu">🇮🇳 Gujarati (ગુજરાતી)</option>
+              <option value="mr">🇮🇳 Marathi (मराठी)</option>
+              <option value="pa">🇮🇳 Punjabi (ਪੰਜਾਬੀ)</option>
+              <option value="ur">🇵🇰 Urdu (اردو)</option>
+              <option value="ar">🇸🇦 Arabic (العربية)</option>
+              <option value="fr">🇫🇷 French</option>
+              <option value="de">🇩🇪 German</option>
+              <option value="es">🇪🇸 Spanish</option>
+              <option value="ja">🇯🇵 Japanese (日本語)</option>
+              <option value="ko">🇰🇷 Korean (한국어)</option>
+              <option value="zh">🇨🇳 Chinese (中文)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dropzone -->
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-content" id="dropzone-content">
+            <div class="dropzone-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="dropzone-title">Drop your image here</p>
+            <p class="dropzone-subtitle">or click to browse · PNG, JPEG, WebP · Max 20MB</p>
+          </div>
+          <div class="image-preview" id="image-preview" style="display: none;">
+            <img id="preview-img" alt="Uploaded image preview" />
+            <button class="btn-remove" id="btn-remove" title="Remove image">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <input type="file" id="file-input" accept="image/*" hidden />
+        </div>
+
+        <!-- Extract Button -->
+        <button class="btn-extract" id="btn-extract" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span id="btn-extract-text">Extract Text</span>
+          <div class="spinner" id="spinner" style="display: none;"></div>
+        </button>
+      </section>
+
+      <!-- Right Panel: Results -->
+      <section class="panel results-panel" id="results-panel">
+        <div class="panel-header">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Extracted Text
+          </h2>
+          <div class="export-actions" id="export-actions" style="display: none;">
+            <button class="btn-action" id="btn-copy" title="Copy to clipboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+            <button class="btn-action" id="btn-download-txt" title="Download as .txt">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>.TXT</span>
+            </button>
+            <button class="btn-action" id="btn-download-rtf" title="Download as .rtf (CorelDraw / PageMaker)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>.RTF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div class="results-empty" id="results-empty">
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <p class="empty-title">No text extracted yet</p>
+          <p class="empty-subtitle">Upload an image and click "Extract Text" to begin</p>
+        </div>
+
+        <!-- Text output -->
+        <div class="results-content" id="results-content" style="display: none;">
+          <textarea id="extracted-text" placeholder="Extracted text will appear here..." spellcheck="false"></textarea>
+          <div class="results-meta" id="results-meta"></div>
+        </div>
+
+        <!-- Processing state -->
+        <div class="results-processing" id="results-processing" style="display: none;">
+          <div class="processing-animation">
+            <div class="processing-ring"></div>
+            <div class="processing-ring processing-ring-2"></div>
+            <div class="processing-ring processing-ring-3"></div>
+          </div>
+          <p class="processing-title" id="processing-title">Preparing image...</p>
+          <p class="processing-subtitle" id="processing-subtitle">Optimizing for faster analysis</p>
+          <p class="processing-timer" id="processing-timer">0s</p>
+          <ul class="processing-steps" id="processing-steps">
+            <li class="processing-step" data-step="optimize">Optimize image</li>
+            <li class="processing-step" data-step="upload">Upload</li>
+            <li class="processing-step" data-step="analyze">Analyze handwriting</li>
+            <li class="processing-step" data-step="extract">Extract text</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Built with ❤️ · Powered by Google Gemini · Export to PageMaker & CorelDraw</p>
+    </footer>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

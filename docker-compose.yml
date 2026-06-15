@@ -1,0 +1,14 @@
+services:
+  lipiscan:
+    build: .
+    container_name: lipiscan
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      # Mount your service_account.json into the container
+      - ./service_account.json:/app/service_account.json
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/service_account.json
